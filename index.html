@@ -901,6 +901,69 @@
         .data-table-profil { min-width: 68rem; }
         .tbl-wrap { max-height: 28rem; border-radius: 0.75rem; }
       }
+      /* ---------- Dashboard pengurus premium ---------- */
+      .dash-hello {
+        background: linear-gradient(140deg, #0d7a5a 0%, #0a5c46 45%, #052e22 100%);
+        color: #fff; border: 1px solid rgba(217, 168, 63, 0.4);
+        border-bottom: 3px solid #d9a83f; border-radius: 1.25rem;
+        padding: 1.25rem; box-shadow: 0 16px 32px rgba(4, 28, 19, 0.22);
+        display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+      }
+      .dash-hello .kicker {
+        margin: 0; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em;
+        text-transform: uppercase; color: #d9a83f;
+      }
+      .dash-hello h1 { margin: 0.25rem 0 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+      .dash-hello .meta { margin: 0.375rem 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.88); }
+      .dash-hello .role-pill {
+        display: inline-block; margin-left: 0.5rem; padding: 0.125rem 0.625rem; border-radius: 999px;
+        background: rgba(217, 168, 63, 0.2); border: 1px solid rgba(217, 168, 63, 0.55);
+        color: #f0cd7e; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.03em; vertical-align: 0.125rem;
+      }
+      .dash-quick { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .dash-quick .btn { box-shadow: 0 6px 16px rgba(3, 30, 20, 0.3); }
+      .dash-quick .btn-light { background: #fff; color: var(--accent-dark); border: 1px solid #fff; }
+      .dash-quick .btn-outline-light { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.85); box-shadow: none; }
+      .dash-quick .btn-outline-light:hover { background: rgba(255, 255, 255, 0.12); }
+      .dash-stat { border-top: 3px solid var(--gold-bright); }
+      .dash-stat .val { font-size: 1.5rem; }
+      .dash-progress { height: 0.5rem; border-radius: 999px; background: var(--surface2); overflow: hidden; margin-top: 0.625rem; }
+      .dash-progress > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); transition: width 0.3s; }
+      .dash-progress.gold > div { background: linear-gradient(90deg, var(--gold), var(--gold-bright)); }
+      .dash-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.75rem; font-weight: 600; color: var(--dim); margin-top: 0.5rem; }
+      .dash-legend .sw { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 0.25rem; margin-right: 0.375rem; vertical-align: -0.125rem; }
+      .dash-legend .sw-jim { background: var(--accent); }
+      .dash-legend .sw-lebih { background: #d9a83f; }
+      .chart-box .bar-jim { fill: var(--accent); }
+      .chart-box .bar-lebih { fill: #d9a83f; }
+      .chart-box text.val { fill: var(--text); font-weight: 700; font-size: 9.5px; }
+      .chart-box text.today { fill: var(--accent-ink); font-weight: 800; }
+      .dash-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.625rem; }
+      .dash-chip {
+        background: var(--surface2); border: 1px solid var(--border); border-radius: 999px;
+        padding: 0.25rem 0.625rem; font-size: 0.8125rem; font-weight: 600;
+      }
+      .dash-chip.more { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+      .dash-jadwal .group-name { margin: 0.25rem 0 0; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.02em; color: var(--accent-ink); }
+      .dash-members { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.625rem; }
+      .dash-member {
+        display: inline-flex; align-items: center; gap: 0.4375rem;
+        background: var(--accent-soft); border: 1px solid var(--border); border-radius: 999px;
+        padding: 0.1875rem 0.75rem 0.1875rem 0.25rem; font-size: 0.8125rem; font-weight: 700;
+      }
+      .dash-member .ava {
+        width: 1.5rem; height: 1.5rem; border-radius: 50%; flex: none;
+        background: linear-gradient(180deg, #0b6b4e 0%, #074433 100%); color: #f0cd7e;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 0.625rem; font-weight: 800; letter-spacing: 0.02em;
+      }
+      .dash-member .peran { color: var(--dim); font-weight: 600; font-size: 0.75rem; }
+      .data-table-dash { min-width: 38rem; }
+      @media (max-width: 640px) {
+        .dash-hello { padding: 1rem; border-radius: 1.125rem; }
+        .dash-hello h1 { font-size: 1.2rem; }
+        .dash-stat .val { font-size: 1.25rem; }
+      }
       .lock-note {
         background: var(--surface2); border: 1px solid var(--border); border-radius: 0.875rem;
         padding: 1rem; text-align: center;
@@ -1123,14 +1186,14 @@
       var lastSnapStr = null;   /* string snapshot data terakhir tab ini */
       var lastSesiStr = null;   /* string kunci sesi terakhir tab ini */
       function snapshotState() {
-        var snap = { versi: 1, seq: state.seq, sesi: { role: state.role, nama: state.nama } };
+        var snap = { versi: 1, seq: state.seq, sesi: { role: state.role, nama: state.nama, tab: state.tab } };
         LS_FIELDS.forEach(function (k) { snap[k] = state[k]; });
         return snap;
       }
       function sesiState() {
         return {
           pins: state.pins, users: state.users,
-          sesi: { role: state.role, nama: state.nama, userId: state.userId || null }
+          sesi: { role: state.role, nama: state.nama, userId: state.userId || null, tab: state.tab }
         };
       }
       /* Tandai state saat ini sebagai "sudah sinkron dengan penyimpanan":
@@ -1159,8 +1222,18 @@
       /* Pulihkan sesi masuk dari objek sesi tersimpan: akun pengguna bernama
          (menu Users) dikenali lewat userId, akun bawaan peran lewat PIN peran
          yang memang ada di perangkat ini. */
+      /* Halaman terakhir dipulihkan sekali saja saat aplikasi dibuka —
+         muat ulang antar-tab (event storage) tidak boleh memindahkan
+         halaman tab yang sedang dibuka. Login pengurus tetap mendarat
+         di Dashboard karena handler login menetapkan tab-nya sendiri. */
+      var tabSesiDipulihkan = false;
       function pulihkanSesi(sesi) {
         if (!sesi || !sesi.role) return;
+        if (!tabSesiDipulihkan && sesi.tab) {
+          tabSesiDipulihkan = true;
+          var TAB_SAH = ["beranda", "keliling", "jadwal", "rumah", "kas", "laporan", "rtrw", "users", "pengaturan", "profil"];
+          if (TAB_SAH.indexOf(sesi.tab) >= 0) state.tab = sesi.tab;
+        }
         if (sesi.userId) {
           var u = null;
           (state.users || []).forEach(function (x) { if (String(x.id) === String(sesi.userId)) u = x; });
@@ -2380,7 +2453,292 @@
         return out + "</div>";
       }
 
+      /* ================= Dashboard pengurus =================
+         Tab "beranda" untuk pengurus adalah Dashboard ini (menu Utama
+         memang berlabel Dashboard); warga/publik tetap melihat portal
+         publik viewBeranda di bawah. Login pengurus mendarat di sini.
+         Widget dan tautan mengikuti hak peran (canTab): petugas tidak
+         melihat iuran/Users/Pengaturan; angka kas tampil karena memang
+         transparan publik. */
+      function sapaanWaktu() {
+        var h = new Date().getHours();
+        if (h >= 4 && h < 11) return "Selamat pagi";
+        if (h >= 11 && h < 15) return "Selamat siang";
+        if (h >= 15 && h < 19) return "Selamat sore";
+        return "Selamat malam";
+      }
+      function dashStat(icon, label, value, sub, pct, goldBar) {
+        return '<div class="card stat dash-stat"><span class="ic">' + icon + '</span><p class="lab">' + esc(label) +
+          '</p><p class="val num">' + esc(value) + "</p>" +
+          (sub ? '<p class="stat-sub">' + sub + "</p>" : "") +
+          (pct != null ? '<div class="dash-progress' + (goldBar ? " gold" : "") + '"><div style="width:' +
+            Math.max(0, Math.min(100, pct)) + '%"></div></div>' : "") +
+          "</div>";
+      }
+      /* Grafik batang bertumpuk 7 hari: jimpitan (emerald) di bawah,
+         kelebihan (emas) di atas; hari tanpa setoran tetap tampil
+         sebagai batang kosong. Murni SVG, tanpa library luar. */
+      function chart7Svg(series) {
+        var W = 560, H = 190, base = 150, top = 26;
+        var max = 0;
+        series.forEach(function (s) { if (s.total > max) max = s.total; });
+        var bw = W / series.length;
+        var HARI_SINGKAT = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+        var out = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Grafik jimpitan 7 hari terakhir">';
+        out += '<line class="gridline" x1="0" y1="' + base + '" x2="' + W + '" y2="' + base + '"/>';
+        if (max > 0) {
+          out += '<line class="gridline" x1="0" y1="' + top + '" x2="' + W + '" y2="' + top + '"/>';
+          out += '<text x="0" y="14">maks ' + esc(rp(max)) + "</text>";
+        }
+        series.forEach(function (s, i) {
+          var cx = i * bw + bw / 2, w = bw * 0.52, x = cx - w / 2;
+          var scale = max > 0 ? (base - top) / max : 0;
+          var hJim = Math.round(s.jimpitan * scale), hLebih = Math.round(s.kelebihan * scale);
+          var title = fmtTanggal(s.tanggal) + ": total " + rp(s.total) +
+            " (jimpitan " + rp(s.jimpitan) + ", kelebihan " + rp(s.kelebihan) + ")";
+          if (s.total === 0) {
+            out += '<rect class="bar zero" x="' + x.toFixed(1) + '" y="' + (base - 3) + '" width="' + w.toFixed(1) +
+              '" height="3" rx="1.5"><title>' + esc(title) + "</title></rect>";
+          } else {
+            if (hJim > 0) out += '<rect class="bar-jim" x="' + x.toFixed(1) + '" y="' + (base - hJim) + '" width="' + w.toFixed(1) +
+              '" height="' + hJim + '" rx="' + (hLebih > 0 ? 0 : 3) + '"><title>' + esc(title) + "</title></rect>";
+            if (hLebih > 0) out += '<rect class="bar-lebih" x="' + x.toFixed(1) + '" y="' + (base - hJim - hLebih) + '" width="' + w.toFixed(1) +
+              '" height="' + hLebih + '" rx="3"><title>' + esc(title) + "</title></rect>";
+            out += '<text class="val" x="' + cx.toFixed(1) + '" y="' + (base - hJim - hLebih - 6) +
+              '" text-anchor="middle">' + esc(rp(s.total)) + "</text>";
+          }
+          var isToday = i === series.length - 1;
+          out += "<text" + (isToday ? ' class="today"' : "") + ' x="' + cx.toFixed(1) + '" y="' + (base + 16) +
+            '" text-anchor="middle">' + (isToday ? "Hari ini" : HARI_SINGKAT[hariKe(s.tanggal)]) + "</text>";
+          out += '<text x="' + cx.toFixed(1) + '" y="' + (base + 29) + '" text-anchor="middle">' +
+            esc(fmtSingkat(s.tanggal)) + "</text>";
+        });
+        out += "</svg>";
+        return out;
+      }
+      function viewDashboard() {
+        var d = dashboard();
+        var s = state.settings;
+        var today = todayStr();
+        var cols = activeCols();
+        var todayCols = cols.filter(function (c) { return c.tanggal === today; });
+        var jimHariIni = todayCols.reduce(function (a, c) { return a + c.jimpitan; }, 0);
+        var lebihHariIni = todayCols.reduce(function (a, c) { return a + c.kelebihan; }, 0);
+        var rumahAktif = sortedHouses().filter(function (h) { return h.status === "aktif"; });
+        var persenSetor = rumahAktif.length > 0 ? Math.round(d.hariIni.rumahSetor / rumahAktif.length * 100) : 0;
+        var bolehIuran = canTab("rtrw", "iuran");
+        var bayarMenunggu = bolehIuran ? pendingBayar().length : 0;
+        var totalMenunggu = d.menunggu + bayarMenunggu;
+        var html = '<div class="stack-lg" id="dashboard-pengurus">';
+
+        /* --- Sapaan + pintasan cepat per peran --- */
+        html += '<section class="dash-hello"><div>' +
+          '<p class="kicker">Dashboard · ' + esc(s.namaRt) + (s.wilayah ? " · " + esc(s.wilayah) : "") + "</p>" +
+          "<h1>" + sapaanWaktu() + (state.nama ? ", " + esc(state.nama) : "") + "</h1>" +
+          '<p class="meta">' + esc(fmtTanggal(today)) +
+          '<span class="role-pill">' + esc(ROLE_LABEL[state.role] || state.role) + "</span></p></div>";
+        var pintasan = [
+          { label: "Catat Jimpitan", tab: "keliling", utama: true },
+          { label: "Jadwal Keliling", tab: "jadwal" },
+          { label: "Data Rumah", tab: "rumah" },
+          { label: "Arus Kas", tab: "kas" },
+          { label: "Laporan", tab: "laporan" },
+          { label: "Users", tab: "users" }
+        ].filter(function (p) { return canTab(p.tab); });
+        html += '<div class="dash-quick">' + pintasan.map(function (p) {
+          return '<button type="button" class="btn ' + (p.utama ? "btn-light" : "btn-outline-light") +
+            '" data-act="tab" data-tab="' + p.tab + '">' + esc(p.label) + "</button>";
+        }).join("") + "</div></section>";
+
+        if (state.houses.length === 0) {
+          html += '<div class="notice-amber"><p style="margin:0;font-size:.875rem;font-weight:600">Data rumah masih kosong</p>' +
+            '<p class="sub">' + (canKelola()
+              ? "Tambahkan dulu rumah-rumah di RT ini supaya petugas bisa mulai mencatat jimpitan harian."
+              : "Data rumah belum diisi pengurus.") + "</p>";
+          if (canKelola()) {
+            html += '<button type="button" class="btn btn-primary" style="margin-top:.75rem" data-act="tab" data-tab="rumah">Tambah rumah pertama</button>';
+          }
+          html += "</div>";
+        }
+
+        /* --- Kartu statistik utama --- */
+        html += '<section><div class="stats">' +
+          dashStat(IC.kas, "Saldo Kas", rp(d.saldo),
+            'Bulan ini masuk <b class="num">' + rp(d.masukBulanIni) + '</b> · keluar <b class="num">' + rp(d.keluarBulanIni) + "</b>") +
+          dashStat(IC.jimpitan, "Jimpitan Hari Ini", rp(d.hariIni.terkumpul),
+            'Jimpitan <b class="num">' + rp(jimHariIni) + '</b> · kelebihan <b class="num">' + rp(lebihHariIni) + "</b>") +
+          dashStat(IC.rumah, "Rumah Sudah Setor", d.hariIni.rumahSetor + " / " + rumahAktif.length,
+            rumahAktif.length > 0 ? persenSetor + "% rumah aktif sudah setor hari ini" : "Belum ada rumah aktif terdaftar",
+            rumahAktif.length > 0 ? persenSetor : null) +
+          dashStat(IC.iuran, "Menunggu Verifikasi", String(totalMenunggu),
+            totalMenunggu === 0 ? "Semua setoran sudah terverifikasi"
+              : d.menunggu + " setoran jimpitan" + (bayarMenunggu > 0 ? " · " + bayarMenunggu + " pembayaran iuran" : "") + " menunggu bendahara") +
+          "</div></section>";
+
+        /* --- Jadwal hari ini + rumah belum setor --- */
+        var jHariIni = jadwalAktif(today);
+        html += '<div class="grid2" style="align-items:stretch">';
+        html += '<section class="card card-lg dash-jadwal" id="dash-jadwal">' + secHead(IC.agenda, "Jadwal Keliling Hari Ini");
+        if (jHariIni) {
+          var anggota = namaAnggota(jHariIni.group);
+          var sayaAnggota = state.userId != null && (jHariIni.group.anggota || []).some(function (uid) {
+            return String(uid) === String(state.userId);
+          });
+          html += '<p class="group-name">Kelompok ' + esc(jHariIni.group.nama) + "</p>";
+          if (anggota.length) {
+            html += '<div class="dash-members">' + anggota.map(function (a) {
+              var inisial = a.nama.split(" ").slice(0, 2).map(function (x) { return x.charAt(0); }).join("").toUpperCase();
+              return '<span class="dash-member"><span class="ava" aria-hidden="true">' + esc(inisial) + "</span>" +
+                esc(a.nama) + ' <span class="peran">' + esc(a.peran) + "</span></span>";
+            }).join("") + "</div>";
+          } else {
+            html += '<p class="sub">Kelompok ini belum punya anggota.</p>';
+          }
+          if (sayaAnggota) html += '<p class="sub" style="margin-top:.625rem">Anda termasuk kelompok yang bertugas hari ini.</p>';
+        } else {
+          html += '<p class="sub" style="margin-top:.5rem">Belum ada jadwal keliling untuk hari ini (' +
+            esc(namaHari(hariKe(today))) + ")." +
+            (canKelolaJadwal() ? " Tetapkan kelompok bertugas di menu Jadwal Keliling." : " Hubungi admin untuk menetapkan jadwal.") + "</p>";
+        }
+        html += '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">' +
+          '<button type="button" class="btn btn-primary" data-act="tab" data-tab="keliling">Buka Jimpitan Harian</button>' +
+          '<button type="button" class="btn btn-ghost" data-act="tab" data-tab="jadwal">' +
+          (canKelolaJadwal() ? "Atur Jadwal" : "Lihat Jadwal") + "</button></div>";
+        html += "</section>";
+
+        var setorIds = {};
+        todayCols.forEach(function (c) { setorIds[String(c.houseId)] = true; });
+        var belum = rumahAktif.filter(function (h) { return !setorIds[String(h.id)]; });
+        html += '<section class="card card-lg" id="dash-belum-setor">' + secHead(IC.rumah, "Rumah Belum Setor Hari Ini");
+        if (rumahAktif.length === 0) {
+          html += '<p class="sub" style="margin-top:.5rem">Belum ada rumah aktif terdaftar.</p>';
+        } else if (belum.length === 0) {
+          html += '<p class="sub" style="margin-top:.5rem">Semua ' + rumahAktif.length +
+            " rumah aktif sudah setor hari ini. Kerja bagus!</p>";
+        } else {
+          html += '<p class="sub" style="margin-top:.5rem"><b class="num">' + belum.length + "</b> dari " +
+            rumahAktif.length + " rumah aktif belum setor.</p>";
+          html += '<div class="dash-chips">' + belum.slice(0, 6).map(function (h) {
+            return '<span class="dash-chip">Rumah ' + esc(h.nomor) + " · " + esc(h.namaPenghuni) + "</span>";
+          }).join("") + (belum.length > 6 ? '<span class="dash-chip more">+' + (belum.length - 6) + " lagi</span>" : "") + "</div>";
+        }
+        html += "</section></div>";
+
+        /* --- Grafik jimpitan 7 hari terakhir --- */
+        var seri7 = [];
+        for (var i = 6; i >= 0; i--) {
+          var key = shiftDate(today, -i);
+          var hariCols = cols.filter(function (c) { return c.tanggal === key; });
+          seri7.push({
+            tanggal: key,
+            jimpitan: hariCols.reduce(function (a, c) { return a + c.jimpitan; }, 0),
+            kelebihan: hariCols.reduce(function (a, c) { return a + c.kelebihan; }, 0),
+            total: hariCols.reduce(function (a, c) { return a + c.total; }, 0)
+          });
+        }
+        var total7 = seri7.reduce(function (a, x) { return a + x.total; }, 0);
+        html += '<section class="card" id="dash-grafik">' + secHead(IC.jimpitan, "Jimpitan 7 Hari Terakhir");
+        if (total7 === 0) html += '<p class="sub">Belum ada setoran tercatat dalam 7 hari terakhir.</p>';
+        html += '<div class="chart-box">' + chart7Svg(seri7) + "</div>" +
+          '<div class="dash-legend"><span><span class="sw sw-jim"></span>Jimpitan</span>' +
+          '<span><span class="sw sw-lebih"></span>Kelebihan warga</span>' +
+          '<span>Total 7 hari: <b class="num">' + rp(total7) + "</b></span></div>";
+        html += "</section>";
+
+        /* --- Setoran terbaru + ringkasan iuran (peran berhak saja) --- */
+        var terbaru5 = d.setoranTerbaru.slice(0, 5);
+        var setoranHtml = '<section class="card" id="dash-setoran-terbaru">' + secHead(IC.jimpitan, "Setoran Terbaru");
+        if (terbaru5.length === 0) {
+          setoranHtml += '<p class="empty" style="margin-top:.75rem">Belum ada setoran tercatat.</p>';
+        } else {
+          setoranHtml += '<div class="tbl-wrap" style="margin-top:.75rem;max-height:none">' +
+            '<table class="data-table data-table-dash"><thead><tr>' +
+            '<th class="no">No.</th><th>Rumah</th><th>Penghuni</th><th class="num">Nominal</th><th>Jam</th><th>Petugas</th><th>Status</th>' +
+            "</tr></thead><tbody>" +
+            terbaru5.map(function (c, idx) {
+              var h = houseById(c.houseId);
+              return "<tr>" +
+                '<td class="no">' + (idx + 1) + "</td>" +
+                "<td><b>" + (h ? "Rumah " + esc(h.nomor) : "(rumah terhapus)") + "</b></td>" +
+                "<td>" + (h ? esc(h.namaPenghuni) : "—") + "</td>" +
+                '<td class="num"><b>' + rp(c.total) + "</b>" +
+                (c.kelebihan > 0 ? '<br><span style="color:var(--amber);font-size:.75rem">+' + rp(c.kelebihan) + " kelebihan</span>" : "") + "</td>" +
+                '<td class="nowrap">' + (c.jam ? esc(c.jam) : "—") +
+                (c.tanggal !== today ? '<br><span style="color:var(--dim);font-size:.75rem">' + esc(fmtSingkat(c.tanggal)) + "</span>" : "") + "</td>" +
+                "<td>" + esc(c.petugas) + "</td>" +
+                "<td>" + statusBadge(c.status === "terverifikasi" ? "Terverifikasi" : "Menunggu") + "</td>" +
+                "</tr>";
+            }).join("") +
+            "</tbody></table></div>";
+        }
+        setoranHtml += "</section>";
+
+        var iuranHtml = "";
+        if (bolehIuran) {
+          var kkLunas = state.warga.filter(function (w) { return iuranOf(w.id, monthStr()); }).length;
+          var persenIuran = state.warga.length > 0 ? Math.round(kkLunas / state.warga.length * 100) : 0;
+          iuranHtml = '<section class="card card-lg" id="dash-iuran">' + secHead(IC.iuran, "Iuran " + fmtBulan(monthStr())) +
+            '<p class="num" style="font-size:2rem;font-weight:800;letter-spacing:-0.02em;margin:.5rem 0 0;color:var(--accent-ink)">' +
+            kkLunas + " / " + state.warga.length + ' <span style="font-size:1rem;color:var(--dim)">KK lunas</span></p>' +
+            '<div class="dash-progress gold"><div style="width:' + persenIuran + '%"></div></div>' +
+            '<p class="sub" style="margin-top:.5rem">' + (state.warga.length === 0
+              ? "Belum ada data KK terdaftar."
+              : persenIuran + "% KK sudah lunas bulan ini" +
+                (bayarMenunggu > 0 ? " · " + bayarMenunggu + " pembayaran menunggu verifikasi" : "") + ".") + "</p>" +
+            '<button type="button" class="btn btn-ghost" style="margin-top:1rem" data-act="side" data-tab="rtrw" data-sec="iuran">Buka Ceklist Iuran</button>' +
+            "</section>";
+        }
+        if (iuranHtml) html += '<div class="grid2" style="align-items:stretch">' + setoranHtml + iuranHtml + "</div>";
+        else html += setoranHtml;
+
+        /* --- Agenda terdekat + pengumuman terbaru --- */
+        var umumT = state.umum.filter(function (u) { return u.status !== "batal"; })
+          .sort(function (a, b) { return b.id - a.id; }).slice(0, 3);
+        var agendaT = state.agenda.filter(function (a) { return a.tanggal >= today && a.status !== "batal"; })
+          .sort(function (a, b) { return a.tanggal < b.tanggal ? -1 : 1; }).slice(0, 3);
+        var bolehAgenda = canTab("rtrw", "agenda");
+        html += '<div class="grid2" style="align-items:start">';
+        html += '<section class="card" id="dash-agenda">' + secHead(IC.agenda, "Agenda Terdekat") +
+          '<div class="list" style="margin-top:.75rem">';
+        if (agendaT.length === 0) html += '<p class="empty">Belum ada agenda mendatang.</p>';
+        agendaT.forEach(function (a) {
+          html += '<div class="row-item"><div><p class="t">' + esc(a.judul) + '</p><p class="s">' +
+            esc(fmtTanggal(a.tanggal)) + (a.lokasi ? " · " + esc(a.lokasi) : "") + "</p></div>" +
+            '<span class="badge badge-green">' + esc(fmtSingkat(a.tanggal)) + "</span></div>";
+        });
+        html += "</div>";
+        if (bolehAgenda) html += '<button type="button" class="btn btn-ghost" style="margin-top:.75rem" data-act="side" data-tab="rtrw" data-sec="agenda">Lihat semua agenda</button>';
+        html += "</section>";
+        html += '<section class="card" id="dash-pengumuman">' + secHead(IC.umum, "Pengumuman Terbaru") +
+          '<div class="list" style="margin-top:.75rem">';
+        if (umumT.length === 0) html += '<p class="empty">Belum ada pengumuman.</p>';
+        umumT.forEach(function (u) {
+          html += '<div class="row-item"><div><p class="t">' + esc(u.judul) + '</p><p class="s">' +
+            esc(fmtSingkat(u.tanggal)) + "</p>" +
+            (u.isi ? '<p class="s" style="font-size:.875rem">' + esc(u.isi) + "</p>" : "") + "</div></div>";
+        });
+        html += "</div>";
+        if (bolehAgenda) html += '<button type="button" class="btn btn-ghost" style="margin-top:.75rem" data-act="side" data-tab="rtrw" data-sec="agenda">Lihat semua pengumuman</button>';
+        html += "</section></div>";
+
+        /* --- Demografi warga: tetap bisa diakses pengurus, sebagai
+           lipatan tertutup supaya Dashboard tetap fokus. --- */
+        if (state.profil.length > 0) {
+          html += '<details class="details-jadwal" id="dash-demografi"><summary><span>Demografi Warga <span class="sub">— ' +
+            profilAktif().length + " warga aktif dari " + state.profil.length + ' jiwa terdaftar</span></span></summary>' +
+            '<div style="padding:0 1rem 1rem"><div style="display:flex;justify-content:flex-end">' +
+            '<button type="button" class="btn btn-ghost" data-act="demo-csv">Unduh rincian (CSV)</button></div>' +
+            '<div class="grid2" style="margin-top:.75rem;align-items:start">';
+          demografiGroups().forEach(function (g) { html += demoSectionHtml(g); });
+          html += "</div></div></details>";
+        }
+
+        html += "</div>";
+        return html;
+      }
+
       function viewBeranda() {
+        if (isPengurus()) return viewDashboard();
         var d = dashboard();
         var s = state.settings;
         var today = todayStr();
@@ -5410,8 +5768,9 @@
           state.userId = akun.userId !== undefined && akun.userId !== null ? akun.userId : null;
           ui.loginOpen = false; ui.loginPin = ""; ui.loginError = ""; ui.namaError = "";
           logAudit("Masuk sebagai " + ROLE_LABEL[akun.peran] + " (" + akun.nama + ").");
-          if (akun.peran === "petugas") state.tab = "keliling";
-          else if (akun.peran === "superadmin") state.tab = "pengaturan";
+          /* Pengurus mendarat di Dashboard (tab beranda); warga tetap
+             di halaman yang sedang dibuka. */
+          if (akun.peran !== "warga") state.tab = "beranda";
           render(); window.scrollTo(0, 0);
         }
         else if (kind === "server-login") {
@@ -5461,8 +5820,9 @@
             ui.serverPin = ""; ui.serverNama = ""; ui.serverError = ""; ui.serverNoAccount = false;
             ui.serverLogin = false; ui.loginOpen = false;
             logAudit("Masuk lewat akun server sebagai " + ROLE_LABEL[state.role] + " (" + state.nama + ").");
-            if (state.role === "petugas") state.tab = "keliling";
-            else if (state.role === "superadmin") state.tab = "pengaturan";
+            /* Pengurus mendarat di Dashboard (tab beranda); warga tetap
+               di halaman yang sedang dibuka. */
+            if (state.role !== "warga") state.tab = "beranda";
             render(); window.scrollTo(0, 0);
           }).catch(function () {
             ui.serverBusy = false;
