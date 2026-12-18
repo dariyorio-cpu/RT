@@ -92,44 +92,56 @@
       .num { font-variant-numeric: tabular-nums; }
       .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1rem; }
 
-      /* ---------- Navbar atas ---------- */
+      /* ---------- Navbar atas gaya SIMPEL-U (warna hijau dipertahankan) ----------
+         Bilah header emerald gelap selebar layar (gradien yang sama dengan
+         header tabel), teks putih, brand dua baris di kiri, menu datar
+         sebaris, lonceng + profil di kanan. Berlaku pengurus dan publik,
+         desktop/tablet/HP. */
       header.top {
         position: sticky; top: 0; z-index: 30;
-        background: var(--surface);
-        border-bottom: 1px solid rgba(217, 168, 63, 0.35);
-        box-shadow: 0 1px 0 rgba(9, 38, 27, 0.03), 0 8px 24px rgba(9, 38, 27, 0.05);
+        background: linear-gradient(180deg, #0b6b4e 0%, #074433 100%);
+        color: #fff;
+        border-bottom: 1px solid rgba(217, 168, 63, 0.45);
+        box-shadow: 0 6px 20px rgba(7, 68, 51, 0.28);
         padding-top: env(safe-area-inset-top);
       }
       .top-row {
         display: flex; flex-wrap: wrap; align-items: center;
-        justify-content: space-between; gap: 0.5rem; padding: 0.625rem 0;
+        justify-content: space-between; gap: 0.5rem; padding: 0.5rem 0;
       }
       .brand { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
       .top-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
       .brand-mark {
-        width: 2.5rem; height: 2.5rem; flex: none; border-radius: 0.75rem;
-        background: linear-gradient(135deg, #0e7a5a 0%, var(--accent) 55%, var(--accent-dark) 100%);
-        color: #fff;
-        box-shadow: inset 0 0 0 1px rgba(217, 168, 63, 0.5), 0 4px 10px rgba(7, 68, 51, 0.3);
+        width: 2.5rem; height: 2.5rem; flex: none; border-radius: 0.625rem;
+        background: #ffffff;
+        color: #074433;
+        box-shadow: inset 0 0 0 1px rgba(217, 168, 63, 0.55), 0 4px 10px rgba(0, 0, 0, 0.25);
         display: flex; align-items: center; justify-content: center;
       }
       .brand-mark svg { width: 22px; height: 22px; }
-      .app-name { font-size: 1.0625rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; margin: 0; color: var(--accent-ink); }
-      /* Header publik ringkas di HP: tombol Login ringkas sebaris dengan
-         logo+judul; pil status pindah ke baris tipis di bawahnya. */
+      .brand-text { min-width: 0; line-height: 1.2; }
+      .app-name { font-size: 1rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; margin: 0; color: #fff; white-space: nowrap; }
+      .app-sub { font-size: 0.75rem; font-weight: 600; line-height: 1.2; margin: 0; color: rgba(255, 255, 255, 0.72); white-space: nowrap; }
+      /* Tombol Login di bilah emerald: putih dengan teks emerald supaya terbaca. */
+      .top-row .btn-primary[data-act="login-open"] {
+        background: #ffffff; color: #074433; border-color: transparent;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      }
+      .top-row .btn-primary[data-act="login-open"]:hover { filter: brightness(0.96); }
+      /* Header ringkas di HP: brand kiri, lonceng + profil/Login kanan. */
       @media (max-width: 640px) {
         .top-row { justify-content: flex-start; gap: 0.375rem; padding: 0.5rem 0; }
         .top-row .brand { order: 1; }
         .top-actions { display: contents; }
-        .top-row .badge { order: 3; }
         .top-row .bell-btn { order: 2; }
         .top-row .btn-primary[data-act="login-open"],
-        .top-row .btn-ghost[data-act="logout"] { order: 2; flex: none; margin-left: auto; padding: 0.45rem 0.8rem; font-size: 0.8125rem; }
+        .top-row .profil-menu { order: 2; flex: none; margin-left: auto; }
+        .top-row .btn-primary[data-act="login-open"] { padding: 0.45rem 0.8rem; font-size: 0.8125rem; }
         .brand { gap: 0.5rem; }
-        .brand-mark { width: 2rem; height: 2rem; border-radius: 0.625rem; }
+        .brand-mark { width: 2rem; height: 2rem; border-radius: 0.5rem; }
         .brand-mark svg { width: 18px; height: 18px; }
         .app-name { font-size: 0.9375rem; }
-        .app-name .badge { display: none; }
+        .app-sub { font-size: 0.6875rem; }
         .badge { font-size: 0.6875rem; padding: 0.15rem 0.5rem; }
         .public-nav { gap: 0.375rem; padding: 0.25rem 0 0.5rem; }
         .public-nav a { font-size: 0.75rem; padding: 0.3rem 0.7rem; }
@@ -151,27 +163,30 @@
       nav.tabs-desktop button {
         position: relative; border: 0; border-radius: 999px;
         padding: 0.5rem 0.875rem; font-size: 0.875rem; font-weight: 600;
-        background: transparent; color: var(--dim);
+        background: transparent; color: rgba(255, 255, 255, 0.88);
         transition: background 0.15s ease, color 0.15s ease;
       }
-      nav.tabs-desktop button:hover { background: var(--accent-soft); color: var(--accent-ink); }
-      nav.tabs-desktop button[aria-current="page"] { background: var(--accent); color: var(--accent-text); box-shadow: 0 4px 10px rgba(7, 68, 51, 0.25); }
+      nav.tabs-desktop button:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
+      nav.tabs-desktop button[aria-current="page"] { background: rgba(255, 255, 255, 0.16); color: #fff; font-weight: 700; }
+      nav.tabs-desktop .pill-count { box-shadow: 0 0 0 2px #074433; }
       /* Bilah navigasi atas tampilan publik (Warga): tautan jangkar ke bagian Beranda. */
       .public-nav { display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.375rem 0 0.625rem; scrollbar-width: none; }
       .public-nav::-webkit-scrollbar { display: none; }
       .public-nav a {
         flex: none; padding: 0.375rem 0.875rem; border-radius: 999px;
-        border: 1px solid var(--border); background: var(--surface);
-        color: var(--text); font-size: 0.8125rem; font-weight: 700; text-decoration: none;
+        border: 1px solid rgba(255, 255, 255, 0.28); background: transparent;
+        color: rgba(255, 255, 255, 0.92); font-size: 0.8125rem; font-weight: 700; text-decoration: none;
       }
-      .public-nav a:hover { background: var(--accent-soft); color: var(--accent-ink); border-color: var(--accent); }
+      .public-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+      /* Badge hitungan gaya SIMPEL-U: lingkaran merah kecil berangka. */
       .pill-count {
         position: absolute; top: -0.25rem; right: -0.25rem;
-        background: var(--danger); color: #fff; border-radius: 999px;
-        padding: 0 0.375rem; font-size: 11px; font-weight: 800; line-height: 1.4;
+        background: #d92d20; color: #fff; border-radius: 999px;
+        min-width: 1.125rem; height: 1.125rem; padding: 0 0.3rem;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 11px; font-weight: 800; line-height: 1;
         box-shadow: 0 0 0 2px var(--surface);
       }
-      @media (prefers-color-scheme: dark) { .pill-count { color: #3a0d08; } }
 
       nav.tabs-mobile {
         position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
@@ -237,57 +252,43 @@
       .menu-sheet-item[aria-current="page"] svg { color: var(--accent-ink); }
       .menu-sheet-item .pill-count { top: 0.625rem; right: 0.75rem; }
 
-      /* ---------- Bilah navigasi atas pengurus (desktop >=992px) ----------
-         Menu pindah dari sidebar kiri KE DALAM baris header (satu baris
-         dengan logo dan kontrol pengguna), dengan dropdown per kelompok,
-         supaya konten (termasuk tabel) memanfaatkan seluruh lebar halaman.
-         Di bawah 992px bilah ini tidak tampil: tablet memakai
+      /* ---------- Menu atas pengurus gaya SIMPEL-U (desktop >=992px) ----------
+         Menu datar sebaris DI DALAM bilah header emerald (bukan kapsul
+         lagi): item Dashboard langsung (ikon grid) + dropdown per
+         kelompok. Item aktif/terbuka berlatar pil lembut lebih terang.
+         Di bawah 992px menu ini tidak tampil: tablet memakai
          nav.tabs-desktop, HP memakai nav.tabs-mobile. */
       .layout { display: block; }
       .topnav { display: none; }
       @media (min-width: 992px) {
         .wrap { max-width: 84rem; }
-        /* Menu pengurus KE DALAM baris header sebagai SATU kapsul navigasi
-           (bukan empat pil lepas yang mengambang di header putih): latar
-           gradien emerald gelap yang sama dengan header tabel + border
-           emas, tombol di dalamnya transparan supaya terasa satu bilah
-           menu yang utuh. .top-row tidak membungkus di >=992px; kapsul
-           menempel di tengah (margin auto). Panel dropdown terakhir
-           diratakan ke kanan supaya tidak meluber keluar layar. */
         .top-row { flex-wrap: nowrap; gap: 0.75rem; }
         .top-row .brand { flex: none; }
         .top-row .top-actions { flex: none; flex-wrap: nowrap; }
         .topnav {
-          display: flex; flex: 0 1 auto; min-width: 0; flex-wrap: nowrap;
-          align-items: center; justify-content: center; gap: 0.125rem;
-          margin: 0 auto; padding: 0.25rem;
-          background: linear-gradient(180deg, #0b6b4e 0%, #074433 100%);
-          border: 1px solid rgba(217, 168, 63, 0.45); border-radius: 999px;
-          box-shadow: 0 2px 8px rgba(7, 68, 51, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+          display: flex; flex: 1 1 auto; min-width: 0; flex-wrap: nowrap;
+          align-items: center; justify-content: flex-start; gap: 0.125rem;
+          margin-left: 0.75rem;
         }
         .topnav-group:last-child .topnav-drop { left: auto; right: 0; }
         .topnav-group { position: relative; }
-        .topnav-toggle {
+        .topnav-toggle, .topnav-item {
           position: relative; display: inline-flex; align-items: center; gap: 0.375rem;
-          border: 0; border-radius: 999px;
+          border: 0; border-radius: 0.625rem;
           background: transparent; color: rgba(255, 255, 255, 0.92);
-          padding: 0.375rem 0.875rem; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.02em; min-height: 2rem;
+          padding: 0.5rem 0.75rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.01em; min-height: 2.5rem;
+          white-space: nowrap;
           transition: background 0.15s ease, color 0.15s ease;
         }
-        .topnav-toggle:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
-        .topnav-toggle::after {
-          content: ""; position: absolute; left: 0.875rem; right: 0.875rem; bottom: 0.125rem; height: 2px;
-          border-radius: 2px; background: transparent; transition: background 0.15s ease;
-        }
-        .topnav-toggle.active { color: var(--gold-bright); background: rgba(255, 255, 255, 0.08); }
-        .topnav-toggle.active::after { background: var(--gold-bright); }
+        .topnav-item svg { width: 18px; height: 18px; flex: none; }
+        .topnav-toggle:hover, .topnav-item:hover { background: rgba(255, 255, 255, 0.10); color: #fff; }
+        .topnav-toggle.active, .topnav-item.active { background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 700; }
         .topnav-toggle .chev { width: 14px; height: 14px; color: rgba(255, 255, 255, 0.65); transition: transform 0.15s ease, color 0.15s ease; }
-        .topnav-group.open .topnav-toggle { background: rgba(255, 255, 255, 0.12); color: var(--gold-bright); }
-        .topnav-group.open .topnav-toggle::after { background: var(--gold-bright); }
+        .topnav-group.open .topnav-toggle { background: rgba(255, 255, 255, 0.14); color: #fff; }
         .topnav-group.open .topnav-toggle .chev { transform: rotate(180deg); color: var(--gold-bright); }
-        .topnav-toggle:focus-visible, .topnav-drop button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+        .topnav-toggle:focus-visible, .topnav-item:focus-visible, .topnav-drop button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
         .topnav-drop {
-          position: absolute; top: calc(100% + 0.5rem); left: 0; z-index: 40;
+          position: absolute; top: calc(100% + 0.625rem); left: 0; z-index: 40;
           min-width: 16rem;
           background: linear-gradient(180deg, #0b6b4e 0%, #074433 100%);
           border: 1px solid rgba(217, 168, 63, 0.45); border-bottom: 2px solid var(--gold-bright);
@@ -321,34 +322,79 @@
         }
         .topnav-drop button[aria-current="page"] svg { color: var(--gold-bright); }
         .topnav-drop .pill-count { top: 0.375rem; right: 0.375rem; box-shadow: 0 0 0 2px #074433; }
-        .topnav-toggle .pill-count { box-shadow: 0 0 0 2px #074433; }
+        /* Badge pada tombol kelompok: sebaris setelah label (gaya SIMPEL-U). */
+        .topnav-toggle .pill-count { position: static; box-shadow: none; }
       }
       @keyframes topnav-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
-      /* Perampingan baris header supaya logo + kapsul menu + kontrol muat
-         satu baris tanpa wrap di laptop yang lebih sempit. Huruf tombol
-         menu TETAP 0.875rem di semua lebar desktop (dulu mengecil jadi
-         0.8125rem di <=1199px sehingga menu terlihat terjepit); yang
-         merapat hanya padding dan jarak di dalam kapsul. */
-      .logout-short { display: none; }
+      /* Profil kanan header gaya SIMPEL-U: avatar lingkaran inisial +
+         "Profil" + chevron; dropdown kecil berisi Profil Saya + Keluar. */
+      .profil-menu { position: relative; }
+      .profil-toggle {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        border: 0; border-radius: 0.625rem; background: transparent;
+        color: rgba(255, 255, 255, 0.92);
+        padding: 0.375rem 0.5rem; font-size: 0.875rem; font-weight: 600; min-height: 2.5rem;
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+      .profil-toggle:hover, .profil-menu.open .profil-toggle { background: rgba(255, 255, 255, 0.10); color: #fff; }
+      .profil-avatar {
+        width: 2rem; height: 2rem; flex: none; border-radius: 999px;
+        background: linear-gradient(180deg, #e3ac40, #b8862f); color: #2a1e05;
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 0.875rem; font-weight: 800;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      }
+      .profil-toggle .chev { width: 14px; height: 14px; color: rgba(255, 255, 255, 0.65); transition: transform 0.15s ease, color 0.15s ease; }
+      .profil-menu.open .profil-toggle .chev { transform: rotate(180deg); color: var(--gold-bright); }
+      .profil-toggle:focus-visible, .profil-drop button:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+      .profil-drop {
+        position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 40;
+        min-width: 13rem;
+        background: linear-gradient(180deg, #0b6b4e 0%, #074433 100%);
+        border: 1px solid rgba(217, 168, 63, 0.45); border-bottom: 2px solid var(--gold-bright);
+        border-radius: 0.875rem; box-shadow: var(--shadow-lg); padding: 0.5rem;
+        animation: topnav-in 0.15s ease;
+      }
+      .profil-drop::before {
+        content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+        border-radius: 0.875rem 0.875rem 0 0;
+        background: linear-gradient(90deg, var(--accent), var(--gold));
+      }
+      .profil-drop button {
+        position: relative; display: flex; align-items: center; gap: 0.625rem;
+        width: 100%; border: 0; background: transparent; color: rgba(255, 255, 255, 0.92);
+        border-radius: 0.625rem; padding: 0.5rem 0.625rem; font-size: 0.875rem; font-weight: 500;
+        text-align: left; min-height: 2.5rem;
+        transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .profil-drop button svg { width: 18px; height: 18px; flex: none; color: rgba(255, 255, 255, 0.7); transition: color 0.15s ease; }
+      .profil-drop button:hover { background: rgba(255, 255, 255, 0.10); color: #fff; box-shadow: inset 3px 0 0 rgba(217, 168, 63, 0.55); }
+      .profil-drop button:hover svg { color: var(--gold-bright); }
+      .profil-drop button[aria-current="page"] {
+        background: rgba(255, 255, 255, 0.12); color: var(--gold-bright); font-weight: 700;
+        box-shadow: inset 3px 0 0 var(--gold-bright);
+      }
+      .profil-drop button[aria-current="page"] svg { color: var(--gold-bright); }
+      /* Perampingan baris header supaya brand + menu datar + profil muat
+         satu baris tanpa wrap di laptop yang lebih sempit (1024px).
+         Huruf menu TETAP 0.875rem di semua lebar desktop; yang merapat
+         hanya padding, jarak, dan subjudul brand disembunyikan. */
       @media (min-width: 992px) and (max-width: 1399.98px) {
-        .app-name .badge { display: none; }
-        .logout-full { display: none; }
-        .logout-short { display: inline; }
+        .topnav-toggle, .topnav-item { padding: 0.5rem 0.625rem; }
       }
       @media (min-width: 992px) and (max-width: 1199.98px) {
         .app-name { font-size: 0.9375rem; }
-        .brand-mark { width: 2rem; height: 2rem; border-radius: 0.625rem; }
+        .app-sub { display: none; }
+        .brand-mark { width: 2rem; height: 2rem; border-radius: 0.5rem; }
         .brand-mark svg { width: 18px; height: 18px; }
-        .topnav-toggle { padding: 0.375rem 0.75rem; }
+        .topnav-toggle, .topnav-item { padding: 0.5rem; }
+        .topnav { margin-left: 0.25rem; gap: 0; }
         .top-row { gap: 0.5rem; }
       }
       @media (min-width: 992px) and (max-width: 1099.98px) {
-        .topnav-toggle { padding: 0.375rem 0.625rem; gap: 0.25rem; }
-        .topnav { gap: 0; padding: 0.25rem 0.125rem; }
+        .topnav-toggle, .topnav-item { padding: 0.5rem 0.375rem; gap: 0.25rem; }
+        .profil-toggle .profil-label { display: none; }
         .top-row { gap: 0.375rem; }
-      }
-      @media (min-width: 992px) and (prefers-color-scheme: dark) {
-        .topnav { border-color: rgba(217, 168, 63, 0.65); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
       }
 
       main { padding: 1.25rem 0 6rem; min-width: 0; }
@@ -971,15 +1017,14 @@
 
       /* ---------- Notifikasi, demografi, pengurus, pencarian publik ---------- */
       .bell-btn {
-        position: relative; border: 1px solid var(--border); background: var(--surface);
+        position: relative; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.10);
         border-radius: 999px; width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
-        display: inline-flex; align-items: center; justify-content: center; color: var(--text);
-        box-shadow: var(--shadow);
-        transition: border-color 0.15s ease, color 0.15s ease;
+        display: inline-flex; align-items: center; justify-content: center; color: #fff;
+        transition: background 0.15s ease, border-color 0.15s ease;
       }
-      .bell-btn:hover { border-color: var(--accent); color: var(--accent-ink); }
+      .bell-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
       .bell-btn svg { width: 20px; height: 20px; }
-      .bell-btn .pill-count { top: -0.3rem; right: -0.3rem; }
+      .bell-btn .pill-count { top: -0.3rem; right: -0.3rem; box-shadow: 0 0 0 2px #074433; }
       .notif-panel {
         background: var(--surface); border: 1px solid var(--border); border-radius: 0.875rem;
         box-shadow: var(--shadow-lg); padding: 1rem; margin-bottom: 1.25rem;
@@ -1132,6 +1177,7 @@
         pinPetugas: null, pinBendahara: null, pinSuper: null, pinError: "", pinDone: false,
         notifOpen: false,
         navDrop: null, /* dropdown kelompok menu yang terbuka di bilah atas (null = semua tertutup) */
+        profilDrop: false, /* dropdown Profil di kanan header (Profil Saya + Keluar) */
         menuSheet: false, /* lembar menu berkelompok di HP (true = terbuka) */
         cariWarga: "", cariWargaRun: false,
         pfEdit: null, pfHouse: "", pfKK: "", pfNik: "", pfNama: "", pfHub: "Kepala Keluarga",
@@ -2149,25 +2195,30 @@
         return true;
       }
 
-      /* Bilah navigasi atas pengurus (desktop >=992px): 4 tombol dropdown,
-         satu per kelompok menu SIDE, dirender DI DALAM baris header atas
-         (.top-row, di antara brand dan .top-actions) — bukan baris sendiri.
-         Hanya satu dropdown terbuka dalam satu waktu (ui.navDrop); panel
-         hanya dirender saat terbuka. Penyaringan per peran sama seperti
-         sidebar dulu: item superOnly hanya untuk Super Admin, item yang
-         canTab-nya false disembunyikan, dan kelompok tanpa satu pun item
-         yang terlihat disembunyikan. */
+      /* Menu atas pengurus gaya SIMPEL-U (desktop >=992px): item Dashboard
+         langsung (ikon grid + label) diikuti dropdown per kelompok SIDE,
+         dirender DI DALAM baris header atas (.top-row, di antara brand dan
+         .top-actions). Dashboard tidak diulang di dropdown Utama desktop
+         (di lembar menu HP dan tab tablet struktur lama tetap). Hanya satu
+         dropdown terbuka dalam satu waktu (ui.navDrop); panel hanya
+         dirender saat terbuka. Penyaringan per peran: item superOnly hanya
+         untuk Super Admin, item yang canTab-nya false disembunyikan, dan
+         kelompok tanpa satu pun item yang terlihat disembunyikan. */
       var NAV_CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      var DASH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';
       function viewTopnav(pc) {
         var html = '<nav class="topnav" aria-label="Menu pengurus">';
+        html += '<button type="button" class="topnav-item' + (state.tab === "beranda" ? " active" : "") +
+          '" data-act="side" data-tab="beranda"' +
+          (state.tab === "beranda" ? ' aria-current="page"' : "") + '>' + DASH_ICON + '<span>Dashboard</span></button>';
         Object.keys(SIDE_GROUP_LABEL).forEach(function (g) {
-          var items = SIDE.filter(function (it) { return it.group === g && canSide(it); });
+          var items = SIDE.filter(function (it) { return it.group === g && it.tab !== "beranda" && canSide(it); });
           if (!items.length) return;
           var gActive = items.some(sideActive);
           var gCount = pc > 0 && items.some(function (it) { return it.tab === "keliling"; });
           html += '<div class="topnav-group' + (ui.navDrop === g ? " open" : "") + '">';
-          html += '<button type="button" class="topnav-toggle' + (gActive ? " active" : "") + '" data-act="navdrop" data-group="' + g + '" aria-haspopup="true" aria-expanded="' + (ui.navDrop === g) + '">' + esc(SIDE_GROUP_LABEL[g]) + NAV_CHEV +
-            (gCount ? '<span class="pill-count num">' + pc + '</span>' : '') + '</button>';
+          html += '<button type="button" class="topnav-toggle' + (gActive ? " active" : "") + '" data-act="navdrop" data-group="' + g + '" aria-haspopup="true" aria-expanded="' + (ui.navDrop === g) + '">' + esc(SIDE_GROUP_LABEL[g]) +
+            (gCount ? '<span class="pill-count num">' + pc + '</span>' : '') + NAV_CHEV + '</button>';
           if (ui.navDrop === g) {
             html += '<div class="topnav-drop" role="menu">';
             html += '<p class="topnav-drop-head">' + esc(SIDE_GROUP_LABEL[g]) + '<span>' + items.length + ' menu</span></p>';
@@ -2184,6 +2235,31 @@
           html += '</div>';
         });
         html += '</nav>';
+        return html;
+      }
+
+      /* Profil kanan header gaya SIMPEL-U: avatar lingkaran inisial +
+         "Profil" + chevron; dropdown kecil berisi Profil Saya + Keluar.
+         Tampil untuk pengurus dan warga bernama yang sudah login; mode
+         publik memakai tombol Login. */
+      var PROFIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+      var KELUAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>';
+      function viewProfilMenu() {
+        var nama = (state.nama || "").trim();
+        var inisial = nama ? nama.charAt(0).toUpperCase() : (ROLE_LABEL[state.role] || "P").charAt(0);
+        var html = '<div class="profil-menu' + (ui.profilDrop ? " open" : "") + '">';
+        html += '<button type="button" class="profil-toggle" data-act="profil-drop" aria-haspopup="true" aria-expanded="' + !!ui.profilDrop + '"' +
+          ' aria-label="Menu profil' + (nama ? " " + esc(nama) : "") + '">' +
+          '<span class="profil-avatar" aria-hidden="true">' + esc(inisial) + '</span>' +
+          '<span class="profil-label">Profil</span>' + NAV_CHEV + '</button>';
+        if (ui.profilDrop) {
+          html += '<div class="profil-drop" role="menu">';
+          html += '<button type="button" role="menuitem" data-act="side" data-tab="profil"' +
+            (state.tab === "profil" ? ' aria-current="page"' : "") + '>' + PROFIL_ICON + '<span>Profil Saya</span></button>';
+          html += '<button type="button" role="menuitem" data-act="logout">' + KELUAR_ICON + '<span>Keluar</span></button>';
+          html += '</div>';
+        }
+        html += '</div>';
         return html;
       }
 
@@ -2229,8 +2305,9 @@
           "Mode Warga (publik)" di beranda yang sudah dihapus. */
         var html = "";
         html += '<header class="top"><div class="wrap">';
-        html += '<div class="top-row"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><div>';
-        html += '<p class="app-name">SI-RT/RW Digital · ' + esc(s.namaRt) + ' <span class="badge badge-amber">Versi Vercel</span></p>';
+        html += '<div class="top-row"><div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span><div class="brand-text">';
+        html += '<p class="app-name">SI-RT/RW Digital</p>';
+        html += '<p class="app-sub">' + esc(s.namaRt && s.namaRt !== "RT Kami" ? s.namaRt : "Jimpitan Warga RT") + '</p>';
         html += '</div></div>';
         if (isPengurus()) html += viewTopnav(pc);
         html += '<div class="top-actions">';
@@ -2240,10 +2317,10 @@
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
             (nCount > 0 ? '<span class="pill-count num">' + nCount + "</span>" : "") + "</button>";
         }
-        if (state.role === "warga") {
-          html += '<button type="button" class="btn btn-primary" data-act="login-open">Login</button>';
+        if (isPengurus() || state.userId) {
+          html += viewProfilMenu();
         } else {
-          html += '<button type="button" class="btn btn-ghost" data-act="logout"><span class="logout-full">Keluar → mode Warga</span><span class="logout-short">Keluar</span></button>';
+          html += '<button type="button" class="btn btn-primary" data-act="login-open">Login</button>';
         }
         html += "</div></div>";
         if (roleNote) html += '<p class="role-note">' + roleNote + "</p>";
@@ -5018,9 +5095,9 @@
         ui.fAlamat = ""; ui.fRw = ""; ui.fJmlPenghuni = ""; ui.fJmlKK = ""; ui.fHp = ""; ui.fStatusHunian = "Milik Sendiri";
       }
 
-      /* Escape menutup dropdown bilah atas / lembar menu HP yang sedang terbuka. */
+      /* Escape menutup dropdown bilah atas / dropdown Profil / lembar menu HP yang sedang terbuka. */
       document.addEventListener("keydown", function (ev) {
-        if (ev.key === "Escape" && (ui.navDrop || ui.menuSheet)) { ui.navDrop = null; ui.menuSheet = false; render(); }
+        if (ev.key === "Escape" && (ui.navDrop || ui.menuSheet || ui.profilDrop)) { ui.navDrop = null; ui.menuSheet = false; ui.profilDrop = false; render(); }
       });
 
       document.addEventListener("click", function (ev) {
@@ -5032,6 +5109,10 @@
           var tg = ev.target;
           if (!tg || !tg.closest || !tg.closest(".topnav")) { ui.navDrop = null; render(); }
         }
+        if (ui.profilDrop) {
+          var tg2 = ev.target;
+          if (!tg2 || !tg2.closest || !tg2.closest(".profil-menu")) { ui.profilDrop = false; render(); }
+        }
         var t = ev.target.closest("[data-act]");
         if (!t) return;
         var act = t.getAttribute("data-act");
@@ -5041,28 +5122,29 @@
             if (isPengurus()) { state.tab = "beranda"; render(); return; } /* sudah login tapi tab itu disembunyikan untuk perannya — kembali ke Dashboard */
             ui.loginOpen = true; ui.loginError = "Tab itu khusus pengurus. Masuk dulu dengan PIN peran Anda."; render(); return;
           }
-          state.tab = dest; ui.error = ""; ui.menuSheet = false; render(); window.scrollTo(0, 0);
+          state.tab = dest; ui.error = ""; ui.menuSheet = false; ui.profilDrop = false; render(); window.scrollTo(0, 0);
         }
         else if (act === "side") {
           var dest2 = t.getAttribute("data-tab");
           var sec = t.getAttribute("data-sec");
           var pf = t.getAttribute("data-filter");
           if (!canTab(dest2, sec, pf)) {
-            if (isPengurus()) { state.tab = "beranda"; ui.navDrop = null; ui.menuSheet = false; render(); return; } /* menu itu disembunyikan untuk perannya — kembali ke Dashboard */
+            if (isPengurus()) { state.tab = "beranda"; ui.navDrop = null; ui.menuSheet = false; ui.profilDrop = false; render(); return; } /* menu itu disembunyikan untuk perannya — kembali ke Dashboard */
             ui.loginOpen = true; ui.loginError = "Menu itu khusus pengurus. Masuk dulu dengan PIN peran Anda."; render(); return;
           }
           state.tab = dest2;
           if (sec) ui.rtSec = sec;
           if (pf) ui.pfFilter = pf;
           else if (sec === "profil") ui.pfFilter = "semua";
-          ui.error = ""; ui.rtError = ""; ui.rtDone = ""; ui.navDrop = null; ui.menuSheet = false;
+          ui.error = ""; ui.rtError = ""; ui.rtDone = ""; ui.navDrop = null; ui.menuSheet = false; ui.profilDrop = false;
           render(); window.scrollTo(0, 0);
         }
         else if (act === "navdrop") {
           var g = t.getAttribute("data-group");
-          ui.navDrop = (ui.navDrop === g) ? null : g; render();
+          ui.navDrop = (ui.navDrop === g) ? null : g; ui.profilDrop = false; render();
         }
-        else if (act === "menu-sheet-open") { ui.menuSheet = true; ui.navDrop = null; render(); }
+        else if (act === "profil-drop") { ui.profilDrop = !ui.profilDrop; ui.navDrop = null; render(); }
+        else if (act === "menu-sheet-open") { ui.menuSheet = true; ui.navDrop = null; ui.profilDrop = false; render(); }
         else if (act === "menu-sheet-close") { ui.menuSheet = false; render(); }
         else if (act === "menu-sheet-backdrop") { if (ev.target === t) { ui.menuSheet = false; render(); } }
         else if (act === "profil-pin-open") {
@@ -5070,14 +5152,14 @@
           ui.profilPinError = ""; ui.profilPinDone = false; render();
         }
         else if (act === "profil-pin-close") { ui.profilPinOpen = false; ui.profilPinError = ""; render(); }
-        else if (act === "login-open") { ui.menuSheet = false; ui.loginOpen = true; ui.loginError = ""; ui.loginPin = ""; if (!state.pins.superadmin) { ui.serverLogin = true; ui.serverNoAccount = false; } render(); var ln = document.getElementById("login-nama") || document.getElementById("server-nama"); if (ln) ln.focus(); }
+        else if (act === "login-open") { ui.menuSheet = false; ui.profilDrop = false; ui.loginOpen = true; ui.loginError = ""; ui.loginPin = ""; if (!state.pins.superadmin) { ui.serverLogin = true; ui.serverNoAccount = false; } render(); var ln = document.getElementById("login-nama") || document.getElementById("server-nama"); if (ln) ln.focus(); }
         else if (act === "login-close") { ui.loginOpen = false; ui.loginPin = ""; ui.loginError = ""; render(); }
         else if (act === "server-login-open") { ui.serverLogin = true; ui.serverError = ""; ui.serverPin = ""; ui.serverNoAccount = false; render(); var sn = document.getElementById("server-nama"); if (sn) sn.focus(); }
         else if (act === "server-login-back") { ui.serverLogin = false; ui.serverError = ""; ui.serverNoAccount = false; render(); }
         else if (act === "logout") {
           logAudit("Keluar dari peran " + ROLE_LABEL[state.role] + " — kembali ke mode Warga.");
           state.role = "warga"; state.nama = ""; state.userId = null; state.tab = "beranda";
-          ui.namaError = ""; ui.error = ""; ui.menuSheet = false; render(); window.scrollTo(0, 0);
+          ui.namaError = ""; ui.error = ""; ui.menuSheet = false; ui.navDrop = null; ui.profilDrop = false; render(); window.scrollTo(0, 0);
         }
         else if (act === "catat") { catatSetoran(Number(t.getAttribute("data-house")), Number(t.getAttribute("data-total"))); }
         else if (act === "custom-open") {
